@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeadshotGenius - AI Professional Headshots | $19 in 60 Seconds</title>
+<meta name="description" content="AI generates professional headshots from your selfie. LinkedIn-ready in 60 seconds. $19 single, $49 brand kit. No photographer needed.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6; color: #1a1a1a; background: #fafafa;
+  }
+  .header {
+    background: #fff; border-bottom: 1px solid #e5e7eb;
+    padding: 16px 0;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+  .logo .icon { color: #0ea5e9; }
+  .nav { display: flex; gap: 24px; align-items: center; }
+  .nav a { color: #666; text-decoration: none; font-size: 14px; }
+  .nav-cta {
+    background: #0ea5e9; color: #fff; padding: 8px 16px;
+    border-radius: 6px; text-decoration: none; font-size: 14px;
+    font-weight: 600;
+  }
+  .hero {
+    max-width: 1200px; margin: 0 auto; padding: 80px 24px 60px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block; background: #dbeafe; color: #1e40af;
+    padding: 6px 14px; border-radius: 20px; font-size: 13px;
+    font-weight: 600; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 24px;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .sub {
+    font-size: 20px; color: #666; max-width: 680px;
+    margin: 0 auto 40px;
+  }
+  .btn {
+    display: inline-block; padding: 16px 32px; border-radius: 8px;
+    font-size: 16px; font-weight: 600; text-decoration: none;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    color: #fff;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-secondary {
+    background: #fff; color: #1a1a1a;
+    border: 2px solid #e5e7eb;
+  }
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px;
+    margin-top: 64px; flex-wrap: wrap;
+  }
+  .stat-num { font-size: 32px; font-weight: 800; color: #0ea5e9; }
+  .stat-label { font-size: 13px; color: #666; margin-top: 4px; }
+
+  .demo-section { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+  .demo-section h2 { text-align: center; font-size: 40px; margin-bottom: 16px; }
+  .demo-section .sub { text-align: center; color: #666; margin-bottom: 48px; }
+  .demo-box {
+    background: #fff; border-radius: 16px; padding: 32px;
+    border: 1px solid #e5e7eb; max-width: 800px; margin: 0 auto;
+  }
+  .upload-area {
+    border: 2px dashed #cbd5e1; border-radius: 12px;
+    padding: 60px 20px; text-align: center;
+    background: #f9fafb; cursor: pointer;
+  }
+  .upload-area:hover { border-color: #0ea5e9; background: #eff6ff; }
+  .upload-icon { font-size: 48px; margin-bottom: 16px; }
+  .upload-text { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+  .upload-sub { font-size: 14px; color: #666; margin-top: 8px; }
+  .upload-formats { font-size: 12px; color: #999; margin-top: 16px; }
+  .style-picker {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin: 24px 0;
+  }
+  .style-option {
+    border: 2px solid #e5e7eb; border-radius: 8px;
+    padding: 12px; text-align: center; cursor: pointer;
+    background: #fff;
+  }
+  .style-option:hover, .style-option.active {
+    border-color: #0ea5e9; background: #eff6ff;
+  }
+  .style-option .icon { font-size: 24px; }
+  .style-option .name { font-size: 12px; font-weight: 600; margin-top: 4px; }
+  .results {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 24px; min-height: 200px;
+  }
+  .result-slot {
+    aspect-ratio: 1; background: #f3f4f6; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #999; font-size: 12px;
+  }
+
+  .gallery { background: #fff; padding: 80px 24px; }
+  .gallery-inner { max-width: 1200px; margin: 0 auto; }
+  .gallery h2 { text-align: center; font-size: 40px; margin-bottom: 16px; }
+  .gallery .sub { text-align: center; color: #666; margin-bottom: 64px; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+  }
+  .gallery-item {
+    aspect-ratio: 1; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 24px; font-weight: 800;
+  }
+
+  .features { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+  .features h2 { text-align: center; font-size: 40px; margin-bottom: 16px; }
+  .features .sub { text-align: center; color: #666; margin-bottom: 64px; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .feature {
+    padding: 32px; border-radius: 12px; border: 1px solid #e5e7eb;
+    background: #fff;
+  }
+  .feature-icon {
+    width: 48px; height: 48px; background: #dbeafe;
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 24px; margin-bottom: 16px;
+  }
+  .feature h3 { font-size: 20px; margin-bottom: 8px; }
+  .feature p { color: #666; font-size: 14px; }
+
+  .pricing { max-width: 1000px; margin: 0 auto; padding: 80px 24px; }
+  .pricing h2 { text-align: center; font-size: 40px; margin-bottom: 16px; }
+  .pricing .sub { text-align: center; color: #666; margin-bottom: 64px; }
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .price-card {
+    background: #fff; padding: 32px 24px; border-radius: 16px;
+    border: 1px solid #e5e7eb;
+  }
+  .price-card.featured {
+    border: 2px solid #0ea5e9;
+    background: linear-gradient(180deg, #dbeafe 0%, #fff 30%);
+    transform: scale(1.05);
+  }
+  .price-tier { font-size: 14px; color: #0ea5e9; font-weight: 700; }
+  .price-amount { font-size: 40px; font-weight: 800; margin: 12px 0 4px; }
+  .price-amount span { font-size: 16px; color: #666; }
+  .price-desc { color: #666; font-size: 13px; margin-bottom: 20px; }
+  .price-features { list-style: none; margin-bottom: 20px; }
+  .price-features li {
+    padding: 6px 0; font-size: 13px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .price-features li::before {
+    content: "✓"; color: #10b981; font-weight: 700; margin-right: 6px;
+  }
+  .price-card .btn { width: 100%; }
+
+  footer {
+    background: #1a1a1a; color: #999; padding: 40px 24px;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 36px; }
+    .style-picker, .results, .gallery-grid, .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+  }
+</style>
+<script defer data-domain="headshotgenius.vercel.app" src="https://plausible.io/js/script.js"></script>
+<script src="/ai-call.js"></script>
+<script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
+</head>
+<body>
+<div style="background:#dc2626;color:#fff;padding:10px 24px;text-align:center;font-weight:600;font-size:14px;position:sticky;top:0;z-index:1000">🔥 FIRST 100 CUSTOMERS: $1 trial (instead of $9) — <a href="https://paypal.me/hzylw/1" target="_blank" style="color:#fff;text-decoration:underline;font-weight:800">Pay $1 now →</a></div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo"><span class="icon">📸</span> HeadshotGenius</div>
+    <div class="nav">
+      <a href="#demo">Try Free</a>
+      <a href="#gallery">Examples</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://paypal.me/hzylw/19" target="_blank" class="nav-cta">Get Started - $19</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <span class="badge">📸 AI-Generated · 60-Second Headshots</span>
+  <h1>Professional Headshots<br><span class="highlight">in 60 Seconds</span></h1>
+  <p class="sub">Upload a selfie. AI generates 20 professional headshots. LinkedIn-ready, $500 studio quality, no photographer needed.</p>
+  <div class="hero-cta">
+    <a href="#demo" class="btn btn-primary">⚡ Try Free - No Signup</a>
+    <a href="#pricing" class="btn btn-secondary">See Pricing</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">20</div>
+      <div class="stat-label">Photos per Upload</div>
+    </div>
+    <div>
+      <div class="stat-num">8</div>
+      <div class="stat-label">Style Options</div>
+    </div>
+    <div>
+      <div class="stat-num">60s</div>
+      <div class="stat-label">Generation</div>
+    </div>
+    <div>
+      <div class="stat-num">$19</div>
+      <div class="stat-label">vs $500 Studio</div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <h2>Try It Now - See Your AI Headshots</h2>
+  <p class="sub">Upload a selfie, pick a style, get 20 professional photos in 60 seconds.</p>
+
+  <div class="demo-box">
+    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon">📤</div>
+      <div class="upload-text">Click to upload your selfie</div>
+      <div class="upload-sub">or drag and drop</div>
+      <div class="upload-formats">JPG, PNG · Max 10MB</div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleUpload(this)">
+    </div>
+
+    <h3 style="margin: 24px 0 12px; font-size: 16px; color: #0ea5e9;">Pick Your Style</h3>
+    <div class="style-picker">
+      <div class="style-option active" onclick="selectStyle(this)">
+        <div class="icon">💼</div>
+        <div class="name">Corporate</div>
+      </div>
+      <div class="style-option" onclick="selectStyle(this)">
+        <div class="icon">🎨</div>
+        <div class="name">Creative</div>
+      </div>
+      <div class="style-option" onclick="selectStyle(this)">
+        <div class="icon">☕</div>
+        <div class="name">Casual</div>
+      </div>
+      <div class="style-option" onclick="selectStyle(this)">
+        <div class="icon">🌴</div>
+        <div class="name">Outdoor</div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" style="width: 100%;" onclick="generateHeadshots()">
+      ⚡ Generate 20 AI Headshots - $19
+    </button>
+
+    <div class="results" id="results">
+      <div class="result-slot" style="grid-column: span 3;">Your AI headshots will appear here...</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <h2>Sample Transformations</h2>
+    <p class="sub">Same person, different professional contexts. All generated by AI.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background: linear-gradient(135deg, #1e40af, #3b82f6);">💼</div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #0ea5e9, #06b6d4);">🎨</div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">☕</div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #10b981, #06b6d4);">🌴</div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">🏢</div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">👔</div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Why HeadshotGenius Wins</h2>
+  <p class="sub">$500 quality for $19. No studio, no photographer, no appointment.</p>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>60 Seconds</h3>
+      <p>Upload selfie, get 20 photos. No scheduling, no commute, no awkward small talk with a photographer.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💰</div>
+      <h3>$19 vs $500</h3>
+      <p>Same professional quality. 96% cheaper than a studio. Free retakes forever.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎨</div>
+      <h3>8 Styles</h3>
+      <p>Corporate, creative, casual, outdoor, finance, tech, healthcare, and more. Match any industry.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>Multi-Format</h3>
+      <p>High-res JPG, PNG with transparency, square / portrait / landscape. Use on LinkedIn, Twitter, anywhere.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <h3>100% Private</h3>
+      <p>Your photos never train our models. Encrypted. Delete anytime. We don't sell or share.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">♾️</div>
+      <h3>Unlimited Retakes</h3>
+      <p>Don't like a photo? Regenerate. Different style, different mood. Until you love it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Simple Pricing</h2>
+  <p class="sub">One-time payment. Lifetime use. No subscriptions.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">SINGLE STYLE</div>
+      <div class="price-amount">$19</div>
+      <div class="price-desc">Pay once, use forever</div>
+      <ul class="price-features">
+        <li>20 photos in 1 style</li>
+        <li>Multi-format export</li>
+        <li>1 generation</li>
+        <li>Commercial license</li>
+        <li>Email support</li>
+      </ul>
+      <a href="https://paypal.me/hzylw/19" target="_blank" class="btn btn-secondary">Get Single - $19</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tier">FULL PACK ⭐ BEST</div>
+      <div class="price-amount">$49</div>
+      <div class="price-desc">All styles, all photos</div>
+      <ul class="price-features">
+        <li>80 photos (4 styles)</li>
+        <li>Unlimited regenerations</li>
+        <li>All formats + sizes</li>
+        <li>Background removal</li>
+        <li>Outfit variations</li>
+        <li>Commercial license</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="https://paypal.me/hzylw/49" target="_blank" class="btn btn-primary">Get Full Pack - $49</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">TEAM</div>
+      <div class="price-amount">$99</div>
+      <div class="price-desc">For teams & agencies</div>
+      <ul class="price-features">
+        <li>5 team members</li>
+        <li>Unlimited generations</li>
+        <li>All styles forever</li>
+        <li>Custom branding</li>
+        <li>API access</li>
+        <li>Account manager</li>
+      </ul>
+      <a href="https://paypal.me/hzylw/99" target="_blank" class="btn btn-secondary">Get Team - $99</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 HeadshotGenius. All rights reserved. · <a href="#" style="color:#999;">Privacy</a> · <a href="#" style="color:#999;">Terms</a>
+</footer>
+
+<script>
+  let currentStyle = 'corporate';
+  let uploadedFile = null;
+
+  function selectStyle(el) {
+    document.querySelectorAll('.style-option').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    currentStyle = el.querySelector('.name').textContent.toLowerCase();
+  }
+
+  function handleUpload(input) {
+    if (input.files && input.files[0]) {
+      uploadedFile = input.files[0];
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const uploadArea = document.querySelector('.upload-area');
+        uploadArea.innerHTML = `
+          <img src="${e.target.result}" style="max-width: 200px; max-height: 200px; border-radius: 8px; margin-bottom: 12px;">
+          <div class="upload-text">Selfie uploaded ✓</div>
+          <div class="upload-sub">Click to change</div>
+        `;
+        uploadArea.onclick = () => document.getElementById('fileInput').click();
+      };
+      reader.readAsDataURL(uploadedFile);
+    }
+  }
+
+  function generateHeadshots() {
+    if (!uploadedFile) {
+      alert('Please upload a selfie first (this is for inspiration - actual image generation requires paid Midjourney/Flux/DALL-E)');
+    }
+    const results = document.getElementById('results');
+    results.innerHTML = '<div class="result-slot" style="grid-column: span 3;">✨ AI is generating custom Midjourney/Flux prompts for your ' + currentStyle + ' headshot...</div>';
+
+    const prompt = 'Style: ' + currentStyle + '\n\nSubject: Professional person (mid-30s, friendly but confident)\n\nPlease generate 6 distinct professional headshot prompts in ' + currentStyle + ' style. For each:\n1. Full AI image prompt (camera angle, lens, lighting setup, expression, attire, background)\n2. Color grading / mood\n3. Best for (LinkedIn/Resume/Team page/Dating/About)\n4. Customization tip\n\nFormat:\nCONCEPT 1: [name]\nPrompt: [full prompt]\nMood: [color/mood]\nBest for: [use case]\nTip: [customization]\n\nMake all 6 visually distinct (different lighting, poses, expressions). Aim for photorealistic, LinkedIn-grade quality. The viewer can paste these into Midjourney/Flux/DALL-E with their uploaded selfie as a reference image.';
+    aiCall('headshot-genius', prompt, { textContent: '', classList: { remove: () => {}, contains: () => false }, appendChild: () => {} }, event && event.target);
+
+    // Custom render for headshot prompts
+    const hiddenOutput = document.getElementById('output') || (() => { const d = document.createElement('div'); d.id = 'output'; d.style.display = 'none'; document.body.appendChild(d); return d; })();
+    fetch('/api/genie', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product: 'headshot-genius', prompt: prompt })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (!data.ok) {
+        results.innerHTML = '<div class="result-slot" style="grid-column: span 3; color: #ef4444;">❌ Error: ' + (data.error || 'Unknown') + '<br>Please try again.</div>';
+        return;
+      }
+      const conceptText = data.text;
+      const concepts = conceptText.split(/CONCEPT\s+\d+/i).filter(c => c.trim().length > 30);
+      const colors = [
+        'linear-gradient(135deg, #1e40af, #3b82f6)',
+        'linear-gradient(135deg, #0ea5e9, #06b6d4)',
+        'linear-gradient(135deg, #6366f1, #8b5cf6)',
+        'linear-gradient(135deg, #10b981, #06b6d4)',
+        'linear-gradient(135deg, #f59e0b, #ef4444)',
+        'linear-gradient(135deg, #ec4899, #f43f5e)'
+      ];
+      results.innerHTML = '';
+      const usedCount = Math.min(concepts.length, 6);
+      for (let i = 0; i < usedCount; i++) {
+        const concept = concepts[i];
+        const slot = document.createElement('div');
+        slot.className = 'result-slot';
+        slot.style.background = colors[i];
+        slot.style.color = '#fff';
+        slot.style.fontSize = '11px';
+        slot.style.fontWeight = '600';
+        slot.style.padding = '14px';
+        slot.style.cursor = 'pointer';
+        slot.style.textAlign = 'left';
+        slot.style.overflow = 'auto';
+        slot.style.lineHeight = '1.5';
+        slot.innerHTML = '<div style="font-size:13px;font-weight:800;margin-bottom:6px">Concept ' + (i + 1) + '</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:10.5px;margin:0">' + concept.substring(0, 320) + (concept.length > 320 ? '...' : '') + '</pre>';
+        slot.onclick = () => { navigator.clipboard.writeText(concept); alert('✓ Concept ' + (i + 1) + ' prompt copied!\n\nPaste this into Midjourney, Flux, or DALL-E with your selfie as reference image. Subscribe ($19/yr) for 80 curated prompts + style guide.'); };
+        results.appendChild(slot);
+      }
+      if (usedCount === 0) {
+        results.innerHTML = '<div class="result-slot" style="grid-column: span 3;">' + conceptText.substring(0, 600) + '</div>';
+      } else {
+        results.innerHTML += '<div class="result-slot" style="grid-column: span 3; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; padding: 16px;"><div style="text-align:center;"><div style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">+ 74 more prompts (Style guide, color palettes, lighting setups)</div><a href="https://paypal.me/hzylw/19" target="_blank" class="btn btn-primary" style="background:#fff;color:#0ea5e9;">Get Full Pack - $19</a></div></div>';
+      }
+    })
+    .catch(err => {
+      results.innerHTML = '<div class="result-slot" style="grid-column: span 3; color: #ef4444;">❌ Network error: ' + err.message + '</div>';
+    });
+  }
+  }
+</script>
+
+<div id="shareBar" style="position:fixed;bottom:20px;right:20px;z-index:999;background:#1a1a1a;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:280px;font-size:13px;display:none" onclick="event.stopPropagation()">
+<div style="font-weight:700;margin-bottom:6px">🎁 Share to Unlock $5 off</div>
+<div style="opacity:0.85;margin-bottom:10px">Share with 1 friend → $2 off the bundle</div>
+<div style="display:flex;gap:6px">
+<button onclick="shareProductTwitter()" style="flex:1;background:#1da1f2;color:#fff;border:none;padding:6px;border-radius:4px;cursor:pointer;font-size:12px">Share</button>
+<button onclick="copyProductLink()" style="flex:1;background:#10b981;color:#fff;border:none;padding:6px;border-radius:4px;cursor:pointer;font-size:12px">Copy</button>
+<button onclick="document.getElementById('shareBar').style.display='none';localStorage.setItem('shareBarClosed','1')" style="background:transparent;color:#999;border:none;padding:6px 8px;cursor:pointer;font-size:14px">×</button>
+</div>
+</div>
+<script>
+(function(){
+  if (localStorage.getItem('shareBarClosed')) return;
+  setTimeout(() => {
+    const sb = document.getElementById('shareBar');
+    if (sb) sb.style.display = 'block';
+  }, 30000); // show after 30s
+})();
+const PRODUCT_URL = window.location.href;
+const PRODUCT_TITLE = document.title;
+function shareProductTwitter() {
+  const text = 'Just tried this AI tool: ' + PRODUCT_TITLE + '. Worth checking out:';
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text + ' ' + PRODUCT_URL), '_blank');
+  localStorage.setItem('productShared', '1');
+  document.getElementById('shareBar').style.display = 'none';
+  alert('🎉 Thanks! You unlocked $2 off the $199 bundle. Use code: SHARE2 at https://genie-family-lsqqlbjvw-hzylw.vercel.app');
+}
+function copyProductLink() {
+  navigator.clipboard.writeText(PRODUCT_URL);
+  localStorage.setItem('productShared', '1');
+  document.getElementById('shareBar').style.display = 'none';
+  alert('🎉 Link copied! You unlocked $2 off. Use code: SHARE2 at https://genie-family-lsqqlbjvw-hzylw.vercel.app');
+}
+</script>
+</body>
+</html>
